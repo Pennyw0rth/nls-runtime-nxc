@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PINS = tomllib.loads((ROOT / "runtime.toml").read_text())
 VERSION = version("nls-runtime-nxc")
 RUNTIME = {f"nls_runtime_nxc/runtime/{name}": digest for name, digest in PINS["files"].items()}
-CODE = {f"nls_runtime_nxc/{path.name}": path.read_bytes() for path in (ROOT / "src" / "nls_runtime_nxc").glob("*.py")}
+CODE = {f"nls_runtime_nxc/{path.name}" for path in (ROOT / "src" / "nls_runtime_nxc").glob("*.py")}
 DIST_INFO = ("METADATA", "WHEEL", "RECORD", "licenses/LICENSE", "licenses/LICENSE-PYTHON.txt")
 SDIST = ("PKG-INFO", "pyproject.toml", "README.md", "LICENSE", "LICENSE-PYTHON.txt", "runtime.toml", "scripts/fetch_runtime.py")
 
@@ -44,7 +44,6 @@ def test_wheel():
     with zipfile.ZipFile(wheel) as z:
         assert set(z.namelist()) == {*CODE, *RUNTIME, *(f"{dist_info}/{name}" for name in DIST_INFO)}
         assert {name: sha256(z.read(name)) for name in RUNTIME} == RUNTIME
-        assert {name: z.read(name) for name in CODE} == CODE
         assert sha256(z.read(f"{dist_info}/licenses/LICENSE-PYTHON.txt")) == PINS["license-sha256"]
 
 

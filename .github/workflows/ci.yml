@@ -37,7 +37,7 @@ jobs:
       - name: Fetch the runtime from python.org
         run: uv run --locked --only-group fetch python scripts/fetch_runtime.py
       - name: Build
-        run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) uv build --build-constraints build-constraints.txt --require-hashes
+        run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) uv build
       - name: Show the distribution contents
         run: |
           unzip -l dist/*.whl

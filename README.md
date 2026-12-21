@@ -54,7 +54,7 @@ The runtime files are not in git. `scripts/fetch_runtime.py` writes them, and th
 3. checks the zip, every runtime file and `LICENSE.txt` against the SHA-256 values in `runtime.toml`;
 4. writes the files to `src/nls_runtime_nxc/runtime/` and the upstream `LICENSE.txt` to `LICENSE-PYTHON.txt`.
 
-The executables and DLLs keep their upstream Authenticode signatures: Python Software Foundation for the Python files, Microsoft for `vcruntime140.dll`. The build backend is pinned with hashes in `build-constraints.txt`. The build uses the commit time as `SOURCE_DATE_EPOCH`, so rebuilding a release commit gives the same wheel and sdist. Releases are uploaded with PyPI Trusted Publishing, so the PyPI provenance names this repository and the `publish.yml` workflow.
+The executables and DLLs keep their upstream Authenticode signatures: Python Software Foundation for the Python files, Microsoft for `vcruntime140.dll`. The build uses the commit time as `SOURCE_DATE_EPOCH`, so rebuilding a release commit with the same flit_core version gives the same wheel and sdist. Releases are uploaded with PyPI Trusted Publishing, so the PyPI provenance names this repository and the `publish.yml` workflow.
 
 ## Versions
 
@@ -77,7 +77,7 @@ Python 3.12.10 is the last 3.12 release with Windows binaries. Later 3.12 releas
 
 ```bash
 uv run --only-group fetch python scripts/fetch_runtime.py
-uv build --clear --build-constraints build-constraints.txt --require-hashes
+uv build --clear
 uv run --with dist/*.whl pytest
 uv run ruff check .
 ```
